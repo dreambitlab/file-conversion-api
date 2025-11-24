@@ -1,0 +1,18 @@
+# Nixpacks Configuration for Coolify Deployment
+# This file configures how Coolify builds and runs your application
+
+[phases.setup]
+nixPkgs = ['nodejs-18_x', 'ffmpeg', 'imagemagick', 'libreoffice', 'inkscape', 'potrace']
+
+[phases.install]
+cmds = ['npm ci --only=production']
+
+[phases.build]
+cmds = ['mkdir -p uploads']
+
+[start]
+cmd = 'node src/server.js'
+
+[variables]
+NODE_ENV = 'production'
+PORT = '3000'
